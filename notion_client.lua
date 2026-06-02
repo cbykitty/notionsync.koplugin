@@ -234,6 +234,8 @@ function NotionClient:createInlineDatabase(parent_page_id, title, schema_propert
     -- (Lua tables with string keys have no order; json.encode shuffles them)
     local prop_json = '{'
         .. '"Text":{"title":{}},'
+        .. '"Quote":{"rich_text":{}},'
+        .. '"Colour":{"select":{}},'
         .. '"Chapter":{"rich_text":{}},'
         .. '"Created":{"date":{}},'
         .. '"Note":{"rich_text":{}},'
@@ -324,11 +326,14 @@ function NotionClient:queryDatabaseRows(database_id, options)
     return all_results
 end
 
-function NotionClient:createRow(database_id, properties)
+function NotionClient:createRow(database_id, properties, children)
     local body = {
         parent = { database_id = database_id },
         properties = properties
     }
+    if children then
+        body.children = children
+    end
     return self:request("POST", "/pages", body)
 end
 

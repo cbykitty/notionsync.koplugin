@@ -145,7 +145,8 @@ function GetHighlights.transform(doc, raw_annotations)
             page = item.pageno or item.page,
             note = item.note, -- Lua ignores if nil
             created_at = created_at,
-            updated_at = updated_at
+            updated_at = updated_at,
+            color = item.color or "Standard", -- FORK: save highlight colour
         }
 
         table.insert(clean_highlights, entry)
